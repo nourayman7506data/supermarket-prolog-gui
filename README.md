@@ -1,45 +1,65 @@
-# Supermarket Checkout & Prolog Planner (Streamlit GUI)
+<div align="center">
 
-An interactive web application built with **Streamlit** and **SWI-Prolog** to simulate supermarket checkout flows, state transitions, action planning, and receipt generation.
+# 🛒 Supermarket Checkout & Prolog Planner
 
-## Overview
+**An interactive Streamlit web interface powered by SWI-Prolog for state-based supermarket checkout planning, payment handling, and receipt generation.**
 
-The application provides a visual interface on top of a Prolog knowledge base and planner to demonstrate how states evolve during a checkout session—covering item scanning, payment handling, balance updates, and receipt printing across both `New Checkout (not_paid, not_printed)` and `Already Paid (paid, not_printed)` modes.
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Prolog](https://img.shields.io/badge/Prolog-SWI--Prolog-C8102E?style=for-the-badge)
+![Streamlit](https://img.shields.io/badge/Streamlit-GUI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![Status](https://img.shields.io/badge/Deployment-Streamlit%20Cloud-2EA44F?style=for-the-badge)
 
-## Key Features
+</div>
 
-- **Interactive Product Catalog:** Add products by clicking catalog buttons or entering a product ID / barcode manually (including testing unknown IDs).
-- **Initial State Configuration:** Configure customer balance (EGP) and select the starting state mode (`New Checkout` or `Already Paid`).
-- **Prolog Plan Execution:** Invokes `swipl` via Python `subprocess` to evaluate `plan/4` and return the executed `Actions` and `FinalState`.
-- **Receipt & State Inspection:** Displays executed Prolog actions, the resulting `FinalState` term, and a formatted supermarket receipt.
-- **Cross-Platform SWI-Prolog Detection:** Automatically detects `swipl` on Windows or Linux/cloud environments.
+---
 
-## Project Structure
+## ✨ Overview
 
-- `app.py` — Streamlit user interface and Python-to-Prolog execution bridge.
-- `planning.pl` — Main planning logic (`plan/4`) coordinating states and actions.
-- `actions.pl` — Action definitions and preconditions/effects.
-- `state.pl` — State representation and state transition predicates.
-- `scanning.pl` — Item scanning and product lookup predicates.
-- `payment.pl` — Payment validation and balance update logic.
-- `receipt.pl` — Receipt printing state logic.
-- `goal.pl` — Goal state conditions.
-- `requirements.txt` — Python dependencies (`streamlit`).
-- `packages.txt` — System packages required on Linux/cloud deployment (`swi-prolog`).
+This project bridges a clean **Streamlit** frontend with a **SWI-Prolog** reasoning and planning engine to simulate supermarket checkout operations step by step. Users can build a shopping cart, configure initial customer and state parameters, execute Prolog planning (`plan/4`), and inspect both the resulting state transitions and the final receipt.
 
-## Running Locally
+---
 
-1. Install **SWI-Prolog** and **Python**.
-2. Install Python dependencies:
+## 🚀 Key Features
+
+* **Interactive Catalog & Manual ID Entry:** Add products with a single click or enter a product ID/barcode manually (including testing invalid/unknown IDs).
+* **Flexible Initial State Modes:** Test both **`New Checkout (not_paid, not_printed)`** and **`Already Paid (paid, not_printed)`** scenarios.
+* **Live Prolog Plan Execution:** Communicates with `swipl` via Python `subprocess` to compute `Actions` and `FinalState`.
+* **Clear Output & Receipt View:** Displays executed Prolog actions, the final state term, and a formatted supermarket receipt.
+* **Cross-Platform Ready:** Automatically detects `swipl` across local Windows setups and Linux cloud containers.
+
+---
+
+## 🗂️ Project Structure
+
+| File | Role |
+| :--- | :--- |
+| `app.py` | Streamlit GUI and Python-to-SWI-Prolog execution bridge |
+| `planning.pl` | Top-level planning predicate (`plan/4`) orchestrating actions and states |
+| `actions.pl` | Action definitions, preconditions, and state effects |
+| `state.pl` | State structure and state transition helpers |
+| `scanning.pl` | Item scanning and catalog lookup predicates |
+| `payment.pl` | Payment checks and balance deduction logic |
+| `receipt.pl` | Receipt printing action and status transition |
+| `goal.pl` | Goal state specifications |
+| `requirements.txt` | Python dependencies (`streamlit`) |
+| `packages.txt` | System-level dependencies for cloud deployment (`swi-prolog`) |
+
+---
+
+## 💻 Local Setup
+
+1. Make sure **Python** and **SWI-Prolog** are installed on your machine.
+2. Install Python requirements:
    ```bash
    pip install -r requirements.txt
    ```
-3. Run the Streamlit app:
+3. Run the application:
    ```bash
    streamlit run app.py
    ```
 
-## Deployment (Streamlit Community Cloud)
+---
 
-1. Push `app.py`, `requirements.txt`, `packages.txt`, and the `.pl` source files to the root of a public GitHub repository.
-2. Connect the repository on [Streamlit Community Cloud](https://share.streamlit.io) with `app.py` as the main file path and deploy.
+## ☁️ Cloud Deployment
+
+1. Place `app.py`, `requirements.txt`, `packages.
