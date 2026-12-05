@@ -4,10 +4,13 @@
 
 **An interactive Streamlit web interface powered by SWI-Prolog for state-based supermarket checkout planning, payment handling, and receipt generation.**
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit%20App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://supermarket-prolog-gui-3mbjqkvrobmlcgqh6wpjaq.streamlit.app/)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Prolog](https://img.shields.io/badge/Prolog-SWI--Prolog-C8102E?style=for-the-badge)
-![Streamlit](https://img.shields.io/badge/Streamlit-GUI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
-![Status](https://img.shields.io/badge/Deployment-Streamlit%20Cloud-2EA44F?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Deployed-2EA44F?style=for-the-badge)
+
+### 🌐 Live App Link
+**[https://supermarket-prolog-gui-3mbjqkvrobmlcgqh6wpjaq.streamlit.app/](https://supermarket-prolog-gui-3mbjqkvrobmlcgqh6wpjaq.streamlit.app/)**
 
 </div>
 
@@ -62,4 +65,5 @@ This project bridges a clean **Streamlit** frontend with a **SWI-Prolog** reason
 
 ## ☁️ Cloud Deployment
 
-1. Place `app.py`, `requirements.txt`, `packages.
+The application is deployed on **Streamlit Community Cloud** and available at:
+👉 [https://supermarket-prolog-gui-3mbjqkvrobmlcgqh6wpjaq.streamlit.app/](https://supermarket-prolog-gui-3mbjqkvrobmlcgqh6wpjaq.streamlit.app/)
