@@ -75,8 +75,14 @@ with st.sidebar:
     if st.button("➕ Add by ID", use_container_width=True):
         st.session_state.cart.append(int(item_id))
 
+    if st.button("↩️ Remove Last Item", use_container_width=True):
+        if st.session_state.cart:
+            st.session_state.cart.pop()
+            st.rerun()
+
     if st.button("🗑️ Clear Cart", use_container_width=True):
         st.session_state.cart = []
+        st.rerun()
 
 col1, col2 = st.columns([1.2, 1])
 
@@ -92,15 +98,21 @@ with col1:
     st.divider()
     st.subheader("🛒 Current Cart")
     if st.session_state.cart:
-        rows = [
-            {
-                "ID": c,
-                "Product": PRODUCTS[c][0] if c in PRODUCTS else "❌ UNKNOWN ID",
-                "Price (EGP)": PRODUCTS[c][1] if c in PRODUCTS else 0,
-            }
-            for c in st.session_state.cart
-        ]
-        st.table(rows)
+        h1, h2, h3, h4 = st.columns([1.2, 3.3, 1.8, 1.2])
+        h1.write("**ID**")
+        h2.write("**Product**")
+        h3.write("**Price (EGP)**")
+        h4.write("**Remove**")
+
+        for idx, code in enumerate(st.session_state.cart):
+            c1, c2, c3, c4 = st.columns([1.2, 3.3, 1.8, 1.2])
+            c1.write(f"#{code}")
+            c2.write(PRODUCTS[code][0] if code in PRODUCTS else "❌ UNKNOWN ID")
+            c3.write(str(PRODUCTS[code][1]) if code in PRODUCTS else "0")
+            if c4.button("❌", key=f"del_{idx}_{code}", help="Remove item"):
+                st.session_state.cart.pop(idx)
+                st.rerun()
+
         est_total = sum(PRODUCTS[c][1] for c in st.session_state.cart if c in PRODUCTS)
         st.info(f"**Estimated Total:** {est_total} EGP")
     else:
